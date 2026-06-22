@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Load Balancer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Consistent Hashing Load Balancer</h1>
+
+    <section>
+      <h2>Metrics</h2>
+      <div class="metrics">
+        <div>Total Requests: <span id="totalRequests">0</span></div>
+        <div>No Healthy Node: <span id="noHealthyNode">0</span></div>
+      </div>
+      <div id="perNodeMetrics"></div>
+      <button onclick="refreshMetrics()">Refresh</button>
+    </section>
+
+    <section>
+      <h2>Nodes</h2>
+      <div id="nodesList"></div>
+      <div class="form-row">
+        <input type="text" id="newNodeName" placeholder="Node name">
+        <input type="number" id="newNodeWeight" placeholder="Weight" value="1" min="1">
+        <button onclick="addNode()">Add Node</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Route IP</h2>
+      <div class="form-row">
+        <input type="text" id="routeIp" placeholder="IP (empty for random)">
+        <button onclick="routeIp()">Route</button>
+        <button onclick="routeRandomIp()">Route Random</button>
+      </div>
+      <div id="routeResult" class="result"></div>
+    </section>
+
+    <section>
+      <h2>Simulate Traffic</h2>
+      <div class="form-row">
+        <input type="number" id="simulateCount" placeholder="Count" value="10" min="1">
+        <button onclick="simulateTraffic()">Simulate</button>
+      </div>
+      <div id="simulateResult" class="result"></div>
+    </section>
+
+    <section>
+      <h2>Consistency Test</h2>
+      <div class="form-row">
+        <input type="text" id="testIp" placeholder="IP" value="192.168.1.100">
+        <button onclick="testConsistency()">Test</button>
+      </div>
+      <div id="consistencyResult" class="result"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
